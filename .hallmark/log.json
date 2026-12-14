@@ -1,0 +1,33 @@
+[
+ {
+  "shape": "survey sheet: hero over a ridgeline, next-meetup block, table, title-led rows, statement, split panel, one-field band",
+  "theme": "custom",
+  "axes": "dark/geometric-sans/chromatic-teal",
+  "hero": "left-aligned head over a contour field, the ridgeline rising out of the next-meetup block",
+  "nav": "wordmark, five text links and one outlined RSVP over a tick ruler",
+  "footer": "one row of links over a fine-print line",
+  "imagery": "none",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "dark/left-head/ridge-seam/table/rows/statement/panel/form",
+  "sections": [
+   "hero",
+   "next meetup",
+   "upcoming events",
+   "past talks",
+   "about",
+   "speak or sponsor",
+   "join",
+   "footer"
+  ],
+  "signature": "the ridgeline that becomes the next meetup surface, its summit lit in sunrise amber above the date",
+  "waived": [
+   "80",
+   "64",
+   "68"
+  ],
+  "prompt": "Cloud Native Denver community site, custom, mountain meets machine",
+  "date": "2026-12-11",
+  "mode": "build"
+ }
+]

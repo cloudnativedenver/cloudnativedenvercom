@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Cloud Native Denver: Kubernetes and CNCF meetups on the Front Range
+    </title>
+    <meta
+      name="description"
+      content="Cloud Native Denver runs in-person meetups and talks on Kubernetes and the CNCF ecosystem for developers, SREs and platform engineers in Denver and along the Front Range."
+    />
+    <meta name="color-scheme" content="dark light" />
+
+    <link rel="canonical" href="https://cloudnativedenver.com/" />
+
+    <!-- Sharing tags. Crawlers need absolute URLs, so these name the live domain. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cloud Native Denver" />
+    <meta property="og:title" content="Cloud Native Denver" />
+    <meta
+      property="og:description"
+      content="In-person meetups and talks on Kubernetes and the CNCF ecosystem, for engineers in Denver and along the Front Range."
+    />
+    <meta property="og:url" content="https://cloudnativedenver.com/" />
+    <meta
+      property="og:image"
+      content="https://cloudnativedenver.com/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cloud Native Denver wordmark and headline above a ridgeline with one sunlit summit"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <!-- Preload the body face only. The hash in a font's name changes if the file does. -->
+    <link
+      rel="preload"
+      href="assets/fonts/public-sans-latin-var.c1b6da51.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <!--
+    Placeholders: every bracketed value is marked with data-slot. Search for
+    data-slot to find them all. Links marked with data-slot point at a section
+    of this page until their real URL is filled in.
+  -->
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern
+          id="ticks"
+          width="80"
+          height="12"
+          patternUnits="userSpaceOnUse"
+        >
+          <path class="tick" d="M.5 0v12M16.5 0v6M32.5 0v6M48.5 0v6M64.5 0v6" />
+        </pattern>
+        <symbol id="mark" viewBox="0 0 20 20">
+          <path d="M10 2.5 18.5 17.25h-17z" />
+          <circle cx="10" cy="12.25" r="1.5" />
+        </symbol>
+        <symbol
+          id="contour-band"
+          viewBox="0 0 1600 120"
+          preserveAspectRatio="none"
+        >
+          <path
+            class="contour-band__mass"
+            d="M1602 85Q1518 82 1473 78Q1428 74 1410 73Q1392 73 1371 74Q1350 75 1311 80Q1272 85 1257 85Q1242 86 1227 84Q1212 83 1179 76Q1146 70 1128 69Q1110 68 1095 69Q1080 70 1038 75Q996 80 936 82Q876 85 822 93Q768 100 741 102Q714 103 696 103Q678 102 633 98Q588 94 537 92Q486 91 429 86Q372 81 348 82Q324 82 282 86Q240 90 225 90Q210 90 192 88Q174 85 144 77Q114 70 99 67Q84 65 66 64Q48 64 0 68L0 121L1602 121Z"
+          />
+          <path
+            class="contour"
+            d="M1602 27Q1530 32 1509 32Q1488 32 1434 29Q1380 26 1323 26Q1266 25 1218 20Q1170 14 1149 14Q1128 13 1107 15Q1086 17 1035 25Q984 33 927 36Q870 40 824 47Q777 54 758 55Q738 56 720 55Q702 53 669 46Q636 39 621 37Q606 36 591 36Q576 36 525 39Q474 42 414 38Q354 35 306 34Q258 34 237 32Q216 30 177 22Q138 15 120 13Q102 12 81 13Q60 13 0 20M1602 38Q1506 42 1443 38Q1380 35 1326 36Q1272 37 1254 35Q1236 34 1200 29Q1164 23 1143 23Q1122 22 1104 24Q1086 25 1038 33Q990 41 933 45Q876 49 825 57Q774 65 753 66Q732 68 714 66Q696 65 663 58Q630 52 612 50Q594 48 537 50Q480 52 417 48Q354 45 297 45Q240 45 222 42Q204 39 171 32Q138 25 120 23Q102 21 81 21Q60 22 0 28M1602 49Q1506 51 1443 48Q1380 44 1323 46Q1266 48 1248 46Q1230 45 1197 39Q1164 34 1143 33Q1122 32 1101 34Q1080 36 1035 43Q990 50 936 54Q882 58 828 66Q774 74 750 76Q726 78 708 76Q690 75 657 69Q624 64 606 62Q588 60 534 61Q480 61 417 58Q354 54 309 55Q264 57 249 56Q234 56 216 53Q198 50 165 42Q132 34 114 32Q96 30 78 30Q60 30 0 37M1602 61Q1506 60 1446 57Q1386 54 1323 57Q1260 60 1242 58Q1224 56 1191 50Q1158 45 1137 44Q1116 42 1098 44Q1080 46 1038 52Q996 59 939 63Q882 67 825 75Q768 84 744 85Q720 87 702 86Q684 84 651 80Q618 75 600 73Q582 72 531 71Q480 71 420 67Q360 63 309 65Q258 68 243 67Q228 67 210 65Q192 62 156 53Q120 44 105 42Q90 40 72 40Q54 40 0 46M1602 73Q1512 71 1452 67Q1392 63 1371 64Q1350 65 1314 68Q1278 72 1263 72Q1248 72 1233 71Q1218 69 1185 63Q1152 57 1131 55Q1110 54 1095 56Q1080 57 1038 63Q996 69 939 72Q882 76 825 84Q768 92 741 94Q714 95 696 94Q678 93 636 88Q594 84 540 82Q486 81 429 77Q372 72 354 73Q336 73 297 75Q258 78 240 78Q222 79 204 76Q186 74 153 65Q120 57 105 54Q90 52 72 52Q54 51 0 56M1602 85Q1518 82 1473 78Q1428 74 1410 73Q1392 73 1371 74Q1350 75 1311 80Q1272 85 1257 85Q1242 86 1227 84Q1212 83 1179 76Q1146 70 1128 69Q1110 68 1095 69Q1080 70 1038 75Q996 80 936 82Q876 85 822 93Q768 100 741 102Q714 103 696 103Q678 102 633 98Q588 94 537 92Q486 91 429 86Q372 81 348 82Q324 82 282 86Q240 90 225 90Q210 90 192 88Q174 85 144 77Q114 70 99 67Q84 65 66 64Q48 64 0 68"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-head">
+      <div class="container site-head__row">
+        <a class="wordmark" href="#top" aria-label="Cloud Native Denver, home">
+          <svg class="wordmark__mark" aria-hidden="true" focusable="false">
+            <use href="#mark" />
+          </svg>
+          Cloud Native Denver
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#talks">Talks</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#speak">Speak</a></li>
+            <li><a href="#join">Join</a></li>
+          </ul>
+        </nav>
+        <a
+          class="btn btn--quiet btn--s"
+          href="#next-meetup"
+          data-slot="rsvp-url"
+          >RSVP</a
+        >
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <svg
+          class="hero__contours"
+          viewBox="0 0 1000 1040"
+          preserveAspectRatio="xMaxYMid slice"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            class="contour"
+            d="M1000 204Q984 194 969 181Q954 168 941 158Q928 148 916 141Q904 135 892 130Q880 125 868 122Q856 119 844 119Q832 119 820 122Q808 126 788 135Q768 145 760 147Q752 149 744 149Q736 149 728 147Q720 145 710 140Q701 136 666 113Q632 89 624 86Q616 82 612 82Q608 82 604 83Q600 84 580 96Q560 107 552 111Q544 114 536 115Q528 117 512 117Q496 117 468 114Q440 110 432 110Q424 109 416 110Q408 112 388 118Q368 125 360 126Q352 127 344 126Q336 125 316 122Q296 118 284 117Q272 117 264 118Q256 120 248 124Q240 128 236 132Q232 136 228 142Q224 148 221 158Q218 168 218 192Q218 216 216 224Q213 232 211 236Q208 240 200 246Q192 252 176 258Q160 264 152 269Q144 273 140 277Q137 280 134 284Q131 288 129 296Q127 304 129 316Q131 328 139 352Q148 376 149 384Q150 392 150 408Q150 424 152 432Q154 440 160 448Q166 456 179 468Q193 480 200 488Q207 496 209 500Q212 504 214 512Q217 520 217 532Q216 544 211 564Q205 584 204 592Q203 600 205 620Q207 640 207 648Q207 656 204 666Q200 676 188 694Q176 711 174 720Q172 728 173 736Q175 744 179 752Q183 760 187 766Q192 772 200 780Q208 787 216 791Q224 795 228 796Q232 797 240 797Q248 796 260 794Q272 792 284 792Q296 792 308 795Q320 798 328 801Q336 805 345 810Q353 816 361 823Q368 830 382 851Q397 872 406 882Q416 893 424 898Q432 904 444 908Q456 912 464 912Q471 912 476 911Q480 910 488 906Q496 902 512 892Q528 882 536 879Q544 876 552 875Q560 874 568 875Q576 876 588 879Q600 883 628 896Q656 910 668 914Q680 918 688 919Q696 919 724 913Q752 906 792 906Q832 905 840 904Q848 902 856 898Q864 895 873 887Q882 880 897 863Q912 847 918 843Q923 840 930 838Q936 836 944 836Q952 836 961 838Q970 840 977 844Q985 848 1000 862M1000 239Q984 230 975 223Q966 216 945 196Q925 176 915 168Q906 160 893 153Q880 146 868 143Q856 140 848 140Q840 140 832 142Q824 144 800 156Q776 168 764 171Q752 174 744 173Q736 173 724 169Q712 166 680 148Q648 130 640 127Q632 123 624 122Q616 121 608 122Q600 122 580 128Q560 134 552 135Q544 136 532 137Q520 138 492 137Q464 135 452 137Q440 138 431 141Q422 144 403 157Q384 170 376 173Q368 175 360 174Q352 173 328 162Q304 152 292 150Q280 149 276 150Q272 150 268 152Q264 154 261 157Q258 160 256 164Q253 168 252 176Q251 184 252 204Q253 224 251 232Q249 240 245 249Q240 258 236 264Q232 269 224 276Q216 283 202 289Q188 296 182 300Q176 304 174 308Q172 312 171 316Q171 320 173 327Q176 335 180 340Q184 346 197 357Q210 368 213 372Q216 376 215 380Q214 384 211 389Q208 394 205 401Q203 408 202 416Q201 424 201 428Q202 432 206 440Q210 448 224 468Q238 488 239 492Q241 496 243 504Q245 512 244 520Q244 528 238 552Q232 576 231 584Q230 592 230 600Q230 608 234 632Q238 656 238 664Q238 672 236 680Q235 688 229 704Q223 720 223 724Q222 728 222 732Q223 736 226 740Q228 744 234 748Q240 752 276 763Q312 773 325 779Q337 784 352 792Q366 800 381 812Q396 824 410 841Q424 858 432 865Q440 872 448 874Q456 877 464 876Q472 875 476 873Q480 871 492 864Q504 856 512 852Q520 848 528 847Q536 845 544 845Q552 845 568 847Q584 849 624 860Q664 870 692 872Q720 873 756 878Q792 884 808 883Q824 883 832 880Q840 878 845 875Q850 872 857 865Q864 858 875 845Q886 832 895 825Q904 819 916 814Q928 810 952 806Q976 802 1000 792M1000 284Q896 204 888 199Q880 195 872 192Q864 189 860 189Q856 189 848 190Q840 191 816 200Q792 210 784 212Q776 214 764 215Q752 216 732 215Q712 213 684 208Q656 202 624 198Q592 194 556 187Q520 180 508 180Q496 179 484 182Q472 185 464 190Q456 196 443 210Q429 224 419 232Q409 240 396 245Q384 250 364 254Q344 258 336 261Q328 263 321 267Q314 272 309 279Q304 286 303 291Q301 296 301 304Q301 312 307 332Q313 352 315 364Q318 376 317 388Q317 400 313 424Q310 448 311 468Q313 488 312 495Q312 502 309 511Q306 520 295 536Q284 552 279 560Q275 568 272 576Q270 584 269 592Q268 600 270 612Q271 624 280 656Q289 688 292 696Q294 704 299 712Q304 720 312 728Q321 736 340 748Q360 759 384 770Q408 780 424 784Q440 789 512 796Q584 804 596 803Q608 802 632 798Q656 794 668 793Q680 793 696 797Q712 802 740 815Q768 828 776 830Q784 832 792 833Q800 834 808 832Q816 831 820 829Q824 828 845 814Q867 800 877 794Q888 789 920 779Q952 769 960 766Q968 762 976 757Q984 752 1000 732M1000 318Q987 296 979 288Q971 280 961 272Q952 264 928 247Q904 230 896 226Q888 222 880 219Q872 216 860 215Q848 215 824 221Q800 228 784 230Q768 232 728 231Q688 230 664 231Q640 231 632 231Q624 230 612 228Q600 226 576 218Q552 210 540 207Q528 204 516 204Q504 203 496 205Q488 206 480 210Q472 214 452 231Q432 247 424 252Q416 258 408 261Q400 265 376 274Q352 283 348 286Q344 288 340 292Q336 296 334 300Q332 304 331 312Q330 320 333 348Q337 376 334 408Q332 440 333 452Q334 464 337 480Q340 496 341 504Q341 512 338 520Q336 528 333 532Q330 536 319 548Q307 560 301 567Q296 575 294 579Q292 584 290 592Q289 600 289 608Q290 616 293 628Q296 639 304 661Q312 683 317 694Q322 704 328 712Q335 720 340 724Q344 728 352 733Q360 738 372 744Q384 750 404 756Q424 762 492 774Q560 786 576 786Q592 786 624 780Q656 774 668 775Q680 775 692 778Q704 781 732 793Q760 804 772 808Q784 811 792 811Q800 812 808 810Q816 809 848 793Q880 778 908 768Q936 759 948 754Q960 748 967 742Q975 736 979 729Q984 723 1000 679M1000 402Q989 376 985 352Q981 328 976 316Q970 304 964 296Q957 288 946 279Q936 270 924 261Q912 253 900 247Q888 241 880 239Q872 237 864 236Q856 235 820 241Q784 246 744 246Q704 247 668 249Q632 252 616 249Q600 246 568 237Q536 227 524 226Q512 224 504 226Q496 227 484 233Q472 238 448 256Q424 273 400 286Q376 299 372 302Q368 305 364 311Q360 317 358 326Q356 336 355 356Q355 376 353 408Q350 440 352 452Q354 464 360 484Q366 504 366 516Q367 528 364 536Q361 544 358 548Q355 552 339 568Q322 584 320 588Q318 592 316 600Q314 608 317 621Q320 634 328 650Q336 666 344 679Q352 693 357 698Q362 704 366 708Q371 712 378 716Q384 720 392 723Q400 726 454 743Q507 760 526 764Q544 769 556 770Q568 771 576 771Q584 771 593 769Q602 768 625 763Q648 757 660 757Q672 757 688 761Q704 765 732 777Q760 788 768 790Q776 792 784 793Q792 794 800 793Q808 793 816 790Q824 788 848 777Q872 767 900 757Q928 747 939 742Q950 736 955 731Q960 727 965 719Q970 712 980 688Q989 664 1000 642M493 267Q481 272 471 280Q460 288 448 300Q436 312 426 324Q417 336 410 348Q404 360 398 376Q392 391 389 404Q386 416 385 424Q384 432 385 440Q386 448 388 456Q390 464 403 488Q416 512 419 520Q422 528 423 536Q424 544 425 564Q425 584 428 592Q430 600 435 608Q440 616 456 636Q472 656 483 676Q495 696 501 704Q507 712 512 716Q517 720 524 724Q531 728 537 730Q544 732 552 734Q560 735 572 734Q584 733 608 724Q632 715 644 715Q656 714 664 716Q672 718 680 721Q688 725 720 740Q752 755 764 758Q776 762 784 762Q792 763 800 762Q808 761 816 759Q824 756 862 742Q899 728 910 723Q920 718 928 711Q936 705 944 692Q952 680 965 652Q977 624 982 612Q986 600 987 588Q989 576 987 564Q985 552 979 532Q973 512 971 488Q968 464 966 456Q963 448 958 439Q952 431 938 415Q923 400 919 392Q915 384 916 376Q916 368 921 356Q925 344 927 336Q928 328 926 320Q923 312 918 304Q912 297 906 292Q901 288 894 285Q888 282 876 279Q864 276 796 275Q728 274 716 275Q704 276 680 281Q656 286 648 287Q640 287 624 284Q608 282 576 272Q544 261 532 260Q520 259 512 260Q504 262 493 267ZM504 281Q496 284 488 290Q480 295 470 308Q460 320 450 340Q439 360 428 378Q416 396 413 402Q410 408 408 416Q406 424 405 432Q405 440 407 448Q409 456 412 463Q416 471 433 491Q449 512 454 520Q459 528 461 536Q462 544 462 560Q461 576 464 588Q467 600 475 612Q483 624 507 656Q532 688 538 693Q544 697 552 700Q560 702 568 700Q576 699 592 691Q608 684 616 683Q624 681 632 682Q640 683 648 685Q656 687 664 690Q672 694 709 715Q746 736 757 740Q768 744 776 745Q784 746 796 745Q808 744 820 740Q832 736 864 724Q896 712 903 708Q910 704 916 700Q921 696 925 692Q928 688 934 680Q939 672 949 652Q959 632 965 616Q970 600 970 588Q971 576 969 568Q968 560 965 552Q962 544 943 504Q924 464 919 456Q914 448 897 428Q880 408 873 396Q867 384 866 380Q864 376 864 368Q863 360 868 344Q872 328 871 324Q871 320 869 316Q866 312 860 308Q853 304 838 300Q823 296 804 293Q784 290 768 289Q752 287 736 288Q720 289 692 297Q664 304 652 305Q640 307 628 304Q616 302 584 291Q552 279 540 278Q528 276 520 277Q512 278 504 281ZM524 296Q520 297 512 300Q505 304 500 308Q496 312 493 316Q490 320 487 328Q483 336 477 356Q472 376 468 382Q464 388 452 404Q440 419 438 426Q435 432 435 436Q435 440 437 448Q440 456 448 464Q456 472 484 486Q512 500 519 506Q526 512 529 516Q531 520 533 528Q535 536 534 540Q534 544 531 550Q528 557 522 566Q516 576 514 580Q513 584 513 588Q513 592 515 600Q518 608 523 614Q528 620 532 623Q536 627 544 631Q552 635 584 642Q616 648 636 655Q656 662 673 671Q691 680 717 697Q744 713 752 717Q760 721 768 723Q776 725 784 725Q792 725 800 724Q808 723 844 711Q880 699 892 693Q904 687 912 680Q920 672 928 660Q937 648 944 632Q951 616 953 604Q955 592 954 580Q952 568 949 560Q946 552 941 544Q936 535 911 496Q885 456 864 424Q842 392 838 384Q834 376 829 360Q824 344 820 336Q816 328 811 324Q807 320 799 316Q792 312 780 309Q768 306 756 305Q744 304 736 305Q728 306 720 308Q712 310 688 320Q664 329 652 330Q640 331 628 327Q616 324 588 312Q560 300 552 298Q544 296 536 296Q528 295 524 296ZM572 376Q568 377 564 380Q560 382 556 386Q552 391 550 395Q547 400 546 404Q544 408 543 416Q541 424 543 432Q544 440 548 448Q551 456 570 484Q588 512 593 524Q597 536 601 552Q605 568 608 576Q612 584 618 591Q624 599 629 603Q635 608 649 617Q664 625 684 634Q704 642 720 647Q736 652 752 655Q768 658 800 659Q832 661 848 660Q864 659 876 655Q888 651 896 646Q904 640 907 636Q910 632 915 624Q919 616 921 608Q923 600 923 592Q922 584 920 576Q917 568 910 559Q904 549 883 527Q861 504 856 496Q850 488 840 468Q829 448 822 438Q816 428 804 413Q792 398 784 390Q776 382 768 378Q760 373 752 371Q744 370 736 371Q728 372 712 377Q696 382 684 384Q672 386 660 385Q648 385 620 380Q592 376 584 375Q576 375 572 376ZM592 412Q584 416 582 420Q579 424 578 428Q576 432 577 440Q578 448 581 456Q584 464 598 488Q613 512 616 520Q620 528 625 544Q630 560 633 568Q637 576 642 583Q648 590 654 595Q660 600 674 607Q688 614 700 618Q712 622 724 623Q736 625 760 625Q784 626 816 631Q848 637 856 636Q864 636 871 634Q878 632 883 629Q888 626 893 621Q897 616 899 612Q901 608 903 600Q904 592 903 588Q903 584 899 576Q895 568 891 564Q888 559 880 552Q872 545 853 532Q834 520 828 516Q823 512 819 508Q815 504 813 500Q811 496 807 480Q803 464 800 456Q797 448 790 439Q784 430 776 423Q768 417 760 413Q752 410 744 409Q736 408 712 409Q688 410 656 408Q624 406 612 407Q600 408 592 412Z"
+          />
+          <path
+            class="contour contour--index"
+            d="M1000 262Q957 232 926 205Q896 179 886 173Q877 168 866 165Q856 163 844 164Q832 166 808 178Q784 190 776 193Q768 195 760 196Q752 197 744 197Q736 196 724 193Q712 191 700 186Q688 181 668 171Q648 160 636 157Q624 154 616 154Q608 153 584 156Q560 159 528 158Q496 157 484 157Q472 158 464 160Q456 162 448 166Q440 171 436 175Q432 178 420 194Q408 209 404 212Q400 216 392 220Q384 224 372 226Q360 228 340 227Q320 225 312 227Q304 229 300 233Q296 236 288 247Q280 258 275 269Q269 280 268 288Q266 296 267 304Q268 312 279 336Q291 360 292 372Q294 384 292 396Q290 408 282 428Q274 448 274 456Q274 464 276 480Q277 496 276 504Q275 512 265 540Q254 568 252 576Q250 584 250 592Q250 600 250 608Q251 616 256 640Q261 664 264 684Q266 704 268 712Q271 720 274 724Q276 728 282 733Q288 739 299 745Q310 752 367 782Q424 812 436 816Q448 821 456 821Q464 822 492 820Q520 818 564 821Q608 825 620 824Q632 824 648 821Q664 818 672 818Q680 818 693 821Q706 824 737 839Q768 853 780 856Q792 859 800 859Q808 859 816 858Q823 856 828 854Q832 852 852 834Q873 816 884 809Q896 802 908 798Q920 793 944 787Q968 782 976 778Q984 775 1000 763M1000 515Q999 464 998 456Q996 448 994 440Q991 432 978 408Q965 384 963 376Q961 368 959 348Q958 328 955 320Q952 312 946 304Q941 296 931 287Q920 277 908 270Q896 263 884 260Q872 256 864 255Q856 255 824 257Q792 260 756 260Q720 260 680 265Q640 270 624 268Q608 265 572 255Q536 244 524 243Q512 243 504 245Q496 246 488 250Q480 253 472 259Q464 264 432 288Q401 312 394 320Q387 328 383 340Q379 352 374 380Q369 408 368 420Q367 432 368 444Q370 456 380 484Q391 512 393 524Q395 536 392 548Q390 560 381 580Q372 600 372 604Q372 608 374 612Q376 616 380 620Q384 624 400 634Q416 645 422 650Q428 656 435 664Q441 672 451 688Q460 704 467 712Q475 720 486 728Q498 736 507 740Q515 744 526 747Q536 751 548 753Q560 754 568 754Q576 754 585 753Q593 752 617 745Q640 739 652 738Q664 738 676 741Q688 743 716 755Q744 767 756 771Q768 775 780 777Q792 778 804 776Q816 775 867 755Q918 736 926 732Q933 728 939 724Q944 720 948 715Q952 711 956 704Q960 697 971 673Q981 648 1000 609M532 328Q528 330 524 337Q519 344 515 364Q510 384 505 400Q500 416 500 424Q499 432 500 436Q501 440 504 444Q506 448 525 467Q544 486 554 499Q563 512 568 524Q572 536 575 560Q577 584 582 592Q586 600 590 604Q594 608 607 616Q620 624 682 654Q744 684 752 688Q760 691 768 693Q776 695 788 695Q800 694 836 687Q872 680 884 675Q896 669 904 663Q912 656 921 644Q929 632 934 620Q938 608 939 596Q939 584 937 576Q935 568 928 556Q921 544 902 520Q883 496 866 468Q849 440 833 416Q816 392 804 372Q792 352 788 347Q784 343 776 338Q768 333 764 331Q760 330 752 330Q744 329 732 332Q720 336 700 346Q680 356 672 358Q664 360 656 360Q648 360 632 356Q616 352 588 339Q560 327 552 326Q544 325 540 325Q536 326 532 328Z"
+          />
+        </svg>
+
+        <div class="container">
+          <svg class="ticks" aria-hidden="true" focusable="false">
+            <rect width="100%" height="12" fill="url(#ticks)" />
+          </svg>
+        </div>
+
+        <div class="container hero__body">
+          <h1 id="hero-title">Cloud native meetups on the Front Range</h1>
+          <p class="hero__lede">
+            Talks for the developers, SREs and platform engineers running
+            Kubernetes here.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#next-meetup" data-slot="rsvp-url"
+              >RSVP to the next meetup</a
+            >
+            <a class="btn btn--quiet" href="#events">See upcoming events</a>
+          </div>
+          <p class="hero__datum">
+            <span class="hero__spot" aria-hidden="true">&times;</span>
+            <span>Denver, 5,280&nbsp;ft</span>
+            <span>39.7392&deg;&nbsp;N, 104.9903&deg;&nbsp;W</span>
+          </p>
+        </div>
+
+        <svg
+          class="ridge"
+          viewBox="0 0 1600 260"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            class="ridge__mass"
+            d="M0 260V150L80 124 144 134 200 100 260 110 310 74 370 84 424 44 472 48 510 28 554 62 596 52 652 98 700 86 754 128 810 118 880 150 932 126 990 140 1040 112 1094 120 1132 88 1168 84 1196 96 1248 142 1300 128 1364 170 1410 160 1472 190 1530 182 1600 196V260Z"
+          />
+          <path class="ridge__light" d="M424 44 472 48 510 28 554 62 596 52" />
+        </svg>
+      </section>
+
+      <section class="next" id="next-meetup" aria-labelledby="next-title">
+        <div class="container next__grid">
+          <h2 id="next-title">Next meetup</h2>
+
+          <div class="next__when">
+            <p class="next__date" data-slot="meetup-date">[MEETUP DATE]</p>
+            <p class="next__time">
+              <span data-slot="meetup-start">[START TIME]</span> to
+              <span data-slot="meetup-end">[END TIME]</span>
+            </p>
+            <address class="next__venue">
+              <span class="next__spot" aria-hidden="true">&times;</span>
+              <strong data-slot="venue">[VENUE]</strong>
+              <a href="#next-meetup" data-slot="venue-address"
+                >[VENUE ADDRESS]</a
+              >
+            </address>
+          </div>
+
+          <div class="next__talk">
+            <h3 data-slot="talk-title">[TALK TITLE]</h3>
+            <p class="next__speaker">
+              <strong data-slot="speaker">[SPEAKER]</strong>,
+              <span data-slot="speaker-role">[SPEAKER ROLE]</span>
+            </p>
+            <p class="next__abstract" data-slot="talk-abstract">
+              [TALK ABSTRACT, TWO SENTENCES]
+            </p>
+            <div class="actions">
+              <a class="btn" href="#next-meetup" data-slot="rsvp-url"
+                >RSVP for this meetup</a
+              >
+              <a href="#next-meetup" data-slot="calendar-url"
+                >Add to calendar</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="events" id="events" aria-labelledby="events-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="events-title">Upcoming events</h2>
+            <p>
+              All events are on
+              <a href="#events" data-slot="events-url">[EVENT PLATFORM]</a>
+            </p>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Topic</th>
+                <th scope="col">Venue</th>
+                <th scope="col">
+                  <span class="visually-hidden">Details</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="events__date" data-slot="event-1-date">
+                  [EVENT DATE]
+                </td>
+                <td class="events__topic" data-slot="event-1-topic">
+                  [EVENT TOPIC]
+                </td>
+                <td class="events__venue" data-slot="event-1-venue">[VENUE]</td>
+                <td><a href="#events" data-slot="event-1-url">Details</a></td>
+              </tr>
+              <tr>
+                <td class="events__date" data-slot="event-2-date">
+                  [EVENT DATE]
+                </td>
+                <td class="events__topic" data-slot="event-2-topic">
+                  [EVENT TOPIC]
+                </td>
+                <td class="events__venue" data-slot="event-2-venue">[VENUE]</td>
+                <td><a href="#events" data-slot="event-2-url">Details</a></td>
+              </tr>
+              <tr>
+                <td class="events__date" data-slot="event-3-date">
+                  [EVENT DATE]
+                </td>
+                <td class="events__topic" data-slot="event-3-topic">
+                  [EVENT TOPIC]
+                </td>
+                <td class="events__venue" data-slot="event-3-venue">[VENUE]</td>
+                <td><a href="#events" data-slot="event-3-url">Details</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="talks" id="talks" aria-labelledby="talks-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="talks-title">Past talks, on video</h2>
+            <p>
+              Every recording is on
+              <a href="#talks" data-slot="video-channel-url">[VIDEO CHANNEL]</a>
+            </p>
+          </div>
+
+          <ol class="talks__list" reversed>
+            <li class="talk">
+              <h3>
+                <a href="#talks" data-slot="talk-1-video">[TALK TITLE]</a>
+              </h3>
+              <p class="talk__speaker" data-slot="talk-1-speaker">[SPEAKER]</p>
+              <p class="talk__date mono" data-slot="talk-1-date">[TALK DATE]</p>
+              <p class="talk__watch">
+                <a href="#talks" data-slot="talk-1-video">Watch the video</a>
+              </p>
+            </li>
+            <li class="talk">
+              <h3>
+                <a href="#talks" data-slot="talk-2-video">[TALK TITLE]</a>
+              </h3>
+              <p class="talk__speaker" data-slot="talk-2-speaker">[SPEAKER]</p>
+              <p class="talk__date mono" data-slot="talk-2-date">[TALK DATE]</p>
+              <p class="talk__watch">
+                <a href="#talks" data-slot="talk-2-video">Watch the video</a>
+              </p>
+            </li>
+            <li class="talk">
+              <h3>
+                <a href="#talks" data-slot="talk-3-video">[TALK TITLE]</a>
+              </h3>
+              <p class="talk__speaker" data-slot="talk-3-speaker">[SPEAKER]</p>
+              <p class="talk__date mono" data-slot="talk-3-date">[TALK DATE]</p>
+              <p class="talk__watch">
+                <a href="#talks" data-slot="talk-3-video">Watch the video</a>
+              </p>
+            </li>
+            <li class="talk">
+              <h3>
+                <a href="#talks" data-slot="talk-4-video">[TALK TITLE]</a>
+              </h3>
+              <p class="talk__speaker" data-slot="talk-4-speaker">[SPEAKER]</p>
+              <p class="talk__date mono" data-slot="talk-4-date">[TALK DATE]</p>
+              <p class="talk__watch">
+                <a href="#talks" data-slot="talk-4-video">Watch the video</a>
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <svg class="contour-band" aria-hidden="true" focusable="false">
+        <use href="#contour-band" />
+      </svg>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="container about__grid">
+          <h2 id="about-title">Who comes to these meetups</h2>
+          <p class="about__statement">
+            Developers who ship to a cluster, SREs who carry the pager for it,
+            and platform engineers who build what the other two stand on. We
+            meet in person to compare notes on Kubernetes and the CNCF projects
+            around it.
+          </p>
+
+          <p class="about__fine">
+            Every meetup runs under our
+            <a href="#about" data-slot="code-of-conduct-url">Code of Conduct</a
+            >.
+            <span data-slot="cncf-community"
+              >[CNCF COMMUNITY GROUP MENTION]</span
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="involve" id="speak" aria-labelledby="speak-title">
+        <div class="container">
+          <h2 id="speak-title">Bring a talk, or back one</h2>
+
+          <div class="panel">
+            <div class="panel__part">
+              <h3>Give a talk</h3>
+              <p class="panel__lead">
+                Tell us what you ran, what broke and what you changed.
+              </p>
+              <p>
+                Slots run
+                <span class="mono" data-slot="talk-length">[TALK LENGTH]</span>.
+              </p>
+              <span class="panel__gap"></span>
+              <a class="btn btn--quiet" href="#speak" data-slot="cfp-url"
+                >Propose a talk</a
+              >
+            </div>
+            <div class="panel__part">
+              <h3>Sponsor a meetup</h3>
+              <p class="panel__lead">
+                A sponsor covers
+                <span data-slot="sponsor-covers">[WHAT A SPONSOR COVERS]</span>
+                for one evening.
+              </p>
+              <span class="panel__gap"></span>
+              <a
+                class="btn btn--quiet"
+                href="#speak"
+                data-slot="sponsor-contact-url"
+              >
+                Ask about sponsoring
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="join" id="join" aria-labelledby="join-title">
+        <div class="container join__grid">
+          <div class="join__head">
+            <h2 id="join-title">Get the next date by email</h2>
+            <p>We email when a new meetup is announced.</p>
+          </div>
+
+          <!--
+            Netlify Forms. Netlify reads this markup at deploy time, so the
+            form name, the data-netlify attribute and the honeypot field must
+            stay in this static HTML. Submissions appear under Forms as "signup".
+          -->
+          <form
+            class="signup"
+            name="signup"
+            action="/thanks"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            data-signup
+          >
+            <input type="hidden" name="form-name" value="signup" />
+            <p hidden>
+              <label
+                >Leave this field empty
+                <input name="bot-field" tabindex="-1" autocomplete="off"
+              /></label>
+            </p>
+            <label for="signup-email">Email address</label>
+            <div class="signup__row">
+              <input
+                id="signup-email"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                aria-describedby="signup-help"
+                required
+              />
+              <button class="btn btn--quiet" type="submit">
+                Join the list
+              </button>
+            </div>
+            <p
+              class="signup__help"
+              id="signup-help"
+              aria-live="polite"
+              data-signup-help
+            ></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="container">
+        <svg class="ticks" aria-hidden="true" focusable="false">
+          <rect width="100%" height="12" fill="url(#ticks)" />
+        </svg>
+
+        <div class="site-foot__row">
+          <a
+            class="wordmark"
+            href="#top"
+            aria-label="Cloud Native Denver, back to top"
+          >
+            <svg class="wordmark__mark" aria-hidden="true" focusable="false">
+              <use href="#mark" />
+            </svg>
+            Cloud Native Denver
+          </a>
+          <ul class="site-foot__links">
+            <li>
+              <a href="#about" data-slot="code-of-conduct-url"
+                >Code of Conduct</a
+              >
+            </li>
+            <li>
+              <a href="#about" data-slot="cncf-community-url"
+                >CNCF community group</a
+              >
+            </li>
+            <li><a href="#join" data-slot="chat-url">[CHAT PLATFORM]</a></li>
+            <li><a href="#speak" data-slot="contact-url">Contact</a></li>
+          </ul>
+        </div>
+
+        <p class="site-foot__fine">
+          &copy; <span data-slot="year">[YEAR]</span> Cloud Native Denver.
+          <span data-slot="cncf-notice"
+            >[CNCF AFFILIATION OR TRADEMARK NOTICE]</span
+          >
+        </p>
+      </div>
+    </footer>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>
