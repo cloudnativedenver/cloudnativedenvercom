@@ -1,0 +1,5 @@
+# Cloud Native Denver: plain static files, no build step.
+# There is no build command on purpose. Leave "Build command" empty in the
+# Netlify UI as well, or a command set there would still run.
+[build]
+  publish = "cloudnativedenver"
