@@ -1,0 +1,14 @@
+name: source-branch-check
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  source-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only staging may merge into main
+        if: github.head_ref != 'staging' || github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo "PRs into main must come from the staging branch of this repo."
+          exit 1
