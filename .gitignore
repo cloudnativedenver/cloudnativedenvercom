@@ -1,3 +1,4 @@
 # Hallmark lint screenshots land beside the linted page; keep them out of the publish directory.
 cloudnativedenver/.hallmark/
 .DS_Store
+.netlify/

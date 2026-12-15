@@ -1,5 +1,25 @@
-# Cloud Native Denver: plain static files, no build step.
-# There is no build command on purpose. Leave "Build command" empty in the
-# Netlify UI as well, or a command set there would still run.
+# Cloud Native Denver: one Netlify site, two long-lived branches.
+#
+#   main     production deploy   cloudnativedenver.netlify.app and the custom domain
+#   staging  branch deploy       staging--cloudnativedenver.netlify.app
+#
+# This file cannot choose the production branch or which branches deploy.
+# Both are set in the Netlify UI: Project configuration > Developer settings >
+# Continuous deployment > Branches and deploy contexts.
+#
+# The site is plain static files, so production has no build command. Leave
+# "Build command" empty in the Netlify UI as well, or a command set there
+# would still run.
+
 [build]
   publish = "cloudnativedenver"
+
+# main. Inherits [build] unchanged.
+[context.production]
+
+# Every non-production branch, staging included.
+# Netlify does not add a noindex header to the latest deploy of a branch, so
+# this command adds one to keep staging out of search results. Headers cannot
+# be scoped to a deploy context in this file, so it appends to _headers.
+[context.branch-deploy]
+  command = "printf '\\n/*\\n  X-Robots-Tag: noindex\\n' >> cloudnativedenver/_headers"
