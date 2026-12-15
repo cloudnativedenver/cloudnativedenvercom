@@ -1,0 +1,11 @@
+{
+  "name": "cloudnativedenver",
+  "private": true,
+  "description": "Cloud Native Denver site: static files assembled into dist/ by SITE_MODE.",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
