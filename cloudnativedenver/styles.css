@@ -1095,6 +1095,16 @@ input {
   }
 }
 
+/* Coming-soon page: the hero alone, with the signup form as its action */
+.soon .signup {
+  max-width: 30rem;
+  margin-top: var(--space-xl);
+}
+
+.soon-foot {
+  background: var(--color-paper-2);
+}
+
 /* Footer */
 .site-foot {
   padding-block: var(--space-2xl) var(--space-xl);

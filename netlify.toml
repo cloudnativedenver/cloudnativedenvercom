@@ -1,4 +1,4 @@
-# Cloud Native Denver: one Netlify site, two long-lived branches.
+# Cloud Native Denver: one Netlify site, one codebase, two long-lived branches.
 #
 #   main     production deploy   cloudnativedenver.netlify.app and the custom domain
 #   staging  branch deploy       staging--cloudnativedenver.netlify.app
@@ -7,19 +7,33 @@
 # Both are set in the Netlify UI: Project configuration > Developer settings >
 # Continuous deployment > Branches and deploy contexts.
 #
-# The site is plain static files, so production has no build command. Leave
-# "Build command" empty in the Netlify UI as well, or a command set there
-# would still run.
+# SITE_MODE decides what the build puts in dist/ (see scripts/build.mjs):
+#
+#   coming-soon  only the under-construction page and its assets
+#   full         the whole site, unfinished pages and placeholders included
+#
+# A context with no SITE_MODE, or an unknown value, builds coming-soon.
+# To launch, change SITE_MODE under [context.production.environment] to "full".
 
 [build]
-  publish = "cloudnativedenver"
+  command = "npm run build"
+  publish = "dist"
 
-# main. Inherits [build] unchanged.
-[context.production]
+# main.
+[context.production.environment]
+  SITE_MODE = "coming-soon"
 
-# Every non-production branch, staging included.
-# Netlify does not add a noindex header to the latest deploy of a branch, so
-# this command adds one to keep staging out of search results. Headers cannot
-# be scoped to a deploy context in this file, so it appends to _headers.
-[context.branch-deploy]
-  command = "printf '\\n/*\\n  X-Robots-Tag: noindex\\n' >> cloudnativedenver/_headers"
+# The staging branch. Headers cannot be scoped to a deploy context in this
+# file, so the build command appends the noindex rule to dist/_headers.
+[context.staging]
+  command = "npm run build && cat headers/noindex >> dist/_headers"
+
+[context.staging.environment]
+  SITE_MODE = "full"
+
+# Pull requests into main or staging.
+[context.deploy-preview]
+  command = "npm run build && cat headers/noindex >> dist/_headers"
+
+[context.deploy-preview.environment]
+  SITE_MODE = "full"

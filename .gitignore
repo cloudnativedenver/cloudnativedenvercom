@@ -2,3 +2,7 @@
 cloudnativedenver/.hallmark/
 .DS_Store
 .netlify/
+
+# Build output. Netlify publishes this folder; it is never committed.
+dist/
+node_modules/
